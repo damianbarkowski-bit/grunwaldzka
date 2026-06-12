@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Przychodnia Weterynaryjna Grunwaldzka – Elbląg</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --burg: #5C1A2E;
+    --burg-mid: #7A2440;
+    --burg-light: #9A3050;
+    --rose: #C4718A;
+    --rose-pale: #EAC4CE;
+    --cream: #FAF7F4;
+    --warm-white: #FDFBFA;
+    --gold: #C8923A;
+    --gold-pale: #E8C882;
+    --charcoal: #1E1A1C;
+    --text-muted: #6B5A5E;
+    --text-body: #2E2024;
+    --border: rgba(92,26,46,0.1);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--warm-white); color: var(--text-body); font-size: 16px; line-height: 1.7; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 70px; background: rgba(253,251,250,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); transition: box-shadow 0.3s; }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(92,26,46,0.08); }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-mark { width: 36px; height: 36px; background: var(--burg); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .nav-mark svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .nav-name { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--burg); letter-spacing: 0.03em; }
+  .nav-sub { font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); font-weight: 400; margin-top: 1px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--burg); }
+  .nav-cta { background: var(--burg); color: #fff; font-size: 14px; font-weight: 500; padding: 9px 20px; border-radius: 8px; text-decoration: none; display: flex; align-items: center; gap: 7px; transition: background 0.2s, transform 0.15s; }
+  .nav-cta:hover { background: var(--burg-mid); transform: translateY(-1px); }
+  .nav-cta svg { width: 14px; height: 14px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 100px 48px 80px; position: relative; overflow: hidden;
+    background-color: var(--burg);
+    background-image: url('https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=1800&q=80&fit=crop');
+    background-size: cover; background-position: center 25%;
+  }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(55,10,22,0.93) 0%, rgba(70,15,28,0.84) 48%, rgba(40,8,18,0.62) 100%); }
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+  .hero-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(200,146,58,0.18); border: 1px solid rgba(200,146,58,0.35); padding: 7px 16px; border-radius: 100px; margin-bottom: 30px; }
+  .hero-pill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .hero-pill span { font-size: 11px; font-weight: 600; color: var(--gold-pale); letter-spacing: 0.12em; text-transform: uppercase; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 6vw, 74px); color: #fff; line-height: 1.05; margin-bottom: 10px; font-weight: 600; }
+  h1 em { font-style: italic; color: var(--rose-pale); }
+  .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: clamp(17px, 2.2vw, 23px); color: rgba(255,255,255,0.5); font-style: italic; margin-bottom: 32px; }
+  .hero-open { display: inline-flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; padding: 16px 22px; margin-bottom: 44px; }
+  .hero-open-badge { background: #2E8B57; color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
+  .hero-open p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.4; }
+  .hero-open strong { color: #fff; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-gold { background: var(--gold); color: #fff; font-weight: 600; font-size: 15px; padding: 13px 26px; border-radius: 9px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s, box-shadow 0.2s; }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,146,58,0.4); }
+  .btn-ghost { border: 1px solid rgba(255,255,255,0.28); color: rgba(255,255,255,0.78); font-size: 15px; padding: 13px 26px; border-radius: 9px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: border-color 0.2s, color 0.2s; }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+  .hero-floater { position: absolute; bottom: 48px; right: 48px; z-index: 2; display: flex; gap: 32px; }
+  .hero-stat { text-align: right; }
+  .hero-stat-n { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #fff; font-weight: 600; line-height: 1; }
+  .hero-stat-l { font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 3px; }
+  .hero-ring { position: absolute; top: 120px; right: 48px; z-index: 2; width: 130px; height: 130px; border: 1px solid rgba(196,113,138,0.35); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .hero-ring-top { font-size: 10px; color: var(--rose); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; }
+  .hero-ring-main { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; color: #fff; text-align: center; line-height: 1.2; }
+  .hero-ring-sub { font-size: 9px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+
+  /* HOURS BAR */
+  .hours-bar { background: var(--burg); padding: 0 48px; display: flex; align-items: stretch; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.07); }
+  .hours-item { display: flex; flex-direction: column; justify-content: center; padding: 20px 28px; border-right: 1px solid rgba(255,255,255,0.08); gap: 3px; }
+  .hours-item:first-child { padding-left: 0; }
+  .hours-item-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--rose); font-weight: 600; }
+  .hours-item-time { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #fff; font-weight: 600; line-height: 1; }
+  .hours-item-days { font-size: 12px; color: rgba(255,255,255,0.45); }
+  .hours-special { display: flex; align-items: center; gap: 10px; padding: 20px 28px; margin-left: auto; }
+  .hours-special-dot { width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; flex-shrink: 0; }
+  .hours-special p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.4; }
+  .hours-special strong { color: #fff; }
+
+  /* SECTIONS */
+  section { padding: 96px 48px; }
+  .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--rose); font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--rose); }
+  h2.stitle { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4vw, 50px); color: var(--burg); line-height: 1.1; margin-bottom: 18px; font-weight: 600; }
+  h2.stitle em { font-style: italic; }
+  .slead { font-size: 17px; color: var(--text-muted); max-width: 520px; line-height: 1.8; }
+
+  /* PROGESTERONE BANNER */
+  .prog-banner { background: linear-gradient(135deg, var(--burg) 0%, var(--burg-mid) 100%); padding: 40px 48px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; position: relative; overflow: hidden; }
+  .prog-banner::after { content: '◈'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 200px; color: rgba(255,255,255,0.03); line-height: 1; }
+  .prog-icon { width: 60px; height: 60px; background: rgba(200,146,58,0.2); border: 1px solid rgba(200,146,58,0.4); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .prog-icon svg { width: 28px; height: 28px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .prog-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #fff; font-weight: 600; margin-bottom: 6px; }
+  .prog-text p { font-size: 14px; color: rgba(255,255,255,0.65); max-width: 560px; line-height: 1.6; }
+
+  /* SERVICES */
+  .svc-section { background: var(--cream); }
+  .svc-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 56px; flex-wrap: wrap; }
+  .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 16px; }
+  .svc-card { background: var(--warm-white); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: transform 0.22s, box-shadow 0.22s; position: relative; overflow: hidden; }
+  .svc-card::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 3px; background: var(--burg); transform: scaleY(0); transform-origin: top; transition: transform 0.28s; border-radius: 0; }
+  .svc-card:hover::before { transform: scaleY(1); }
+  .svc-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(92,26,46,0.1); }
+  .svc-icon { width: 44px; height: 44px; background: rgba(92,26,46,0.07); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+  .svc-icon svg { width: 22px; height: 22px; stroke: var(--burg); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--burg); font-weight: 600; margin-bottom: 10px; }
+  .svc-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .svc-card ul li { font-size: 13px; color: var(--text-muted); padding-left: 14px; position: relative; line-height: 1.5; }
+  .svc-card ul li::before { content: '–'; position: absolute; left: 0; color: var(--rose); }
+
+  /* TEAM */
+  .team-section { background: var(--warm-white); }
+  .team-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .team-intro { position: sticky; top: 96px; }
+  .team-intro .slead { margin-bottom: 32px; }
+  .team-count { display: flex; align-items: baseline; gap: 10px; margin-top: 28px; }
+  .team-count-n { font-family: 'Cormorant Garamond', serif; font-size: 60px; font-weight: 600; color: var(--burg); line-height: 1; }
+  .team-count-t { font-size: 14px; color: var(--text-muted); max-width: 130px; line-height: 1.4; }
+  .team-cards { display: flex; flex-direction: column; gap: 14px; }
+  .team-card { background: var(--cream); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; transition: border-color 0.2s, background 0.2s; display: flex; align-items: center; gap: 18px; }
+  .team-card:hover { border-color: var(--rose); background: rgba(196,113,138,0.05); }
+  .team-avatar { width: 50px; height: 50px; flex-shrink: 0; border-radius: 50%; background: var(--burg); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: #fff; }
+  .team-card-body { flex: 1; }
+  .team-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--burg); line-height: 1.2; }
+  .team-card .role { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; margin-top: 2px; }
+  .team-tel { font-size: 14px; font-weight: 600; color: var(--burg); text-decoration: none; margin-left: auto; white-space: nowrap; flex-shrink: 0; }
+  .team-tel:hover { text-decoration: underline; }
+
+  /* LABS */
+  .labs-section { background: var(--burg); }
+  .labs-section .eyebrow { color: var(--rose-pale); }
+  .labs-section .eyebrow::before { background: var(--rose-pale); }
+  .labs-section h2.stitle { color: #fff; }
+  .labs-section .slead { color: rgba(255,255,255,0.6); }
+  .labs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 56px; }
+  .lab-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 28px; transition: background 0.2s, border-color 0.2s; }
+  .lab-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(196,113,138,0.4); }
+  .lab-num { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--gold); margin-bottom: 12px; }
+  .lab-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .lab-card p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+  .lab-card a { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--rose-pale); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .lab-card a:hover { color: #fff; }
+
+  /* CONTACT */
+  .contact-section { background: var(--warm-white); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-items { display: flex; flex-direction: column; gap: 22px; margin-top: 36px; }
+  .contact-row { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-ico { width: 42px; height: 42px; flex-shrink: 0; background: rgba(92,26,46,0.07); border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+  .contact-ico svg { width: 19px; height: 19px; stroke: var(--burg); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .contact-row h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; margin-bottom: 3px; }
+  .contact-row p { font-size: 16px; color: var(--text-body); line-height: 1.5; }
+  .contact-row a { color: var(--burg); text-decoration: none; font-weight: 500; }
+  .contact-row a:hover { text-decoration: underline; }
+  .hours-box { background: var(--cream); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-top: 24px; }
+  .hours-box h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); font-weight: 600; margin-bottom: 16px; }
+  .hours-row-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .hours-row-item:last-child { border-bottom: none; }
+  .hours-row-item .day { font-size: 14px; color: var(--text-muted); }
+  .hours-row-item .time { font-size: 14px; color: var(--text-body); font-weight: 600; }
+  .hours-row-item .open-badge { font-size: 11px; background: rgba(46,139,87,0.1); color: #2E8B57; padding: 2px 9px; border-radius: 100px; font-weight: 600; }
+  .map-box { background: var(--cream); border: 1px solid var(--border); border-radius: 14px; aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .map-box svg { width: 36px; height: 36px; stroke: var(--rose); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
+  .map-box p { font-size: 15px; font-weight: 600; color: var(--burg); font-family: 'Cormorant Garamond', serif; }
+  .map-box span { font-size: 13px; color: var(--text-muted); }
+  .map-box a { font-size: 13px; color: var(--burg); font-weight: 600; text-decoration: none; border: 1px solid var(--border); padding: 9px 18px; border-radius: 8px; background: var(--warm-white); margin-top: 4px; }
+
+  /* FOOTER */
+  footer { background: var(--charcoal); padding: 44px 48px 28px; }
+  .footer-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.3); margin-top: 10px; max-width: 220px; line-height: 1.6; }
+  .footer-links { display: flex; gap: 48px; flex-wrap: wrap; }
+  .footer-col h5 { font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255,255,255,0.3); font-weight: 600; margin-bottom: 14px; }
+  .footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.55); text-decoration: none; margin-bottom: 9px; transition: color 0.2s; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.2); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 64px 20px; }
+    .hero { padding: 90px 20px 60px; }
+    .hero-ring, .hero-floater { display: none; }
+    h1 { font-size: 40px; }
+    .hours-bar { padding: 0 20px; }
+    .hours-special { margin-left: 0; padding-left: 0; }
+    .team-layout, .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+    .team-intro { position: static; }
+    .prog-banner { padding: 28px 20px; }
+    .footer-top { flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#top" class="nav-logo">
+    <div class="nav-mark">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+    </div>
+    <div class="nav-text">
+      <span class="nav-name">Grunwaldzka</span>
+      <span class="nav-sub">Przychodnia Weterynaryjna · Elbląg</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#uslugi">Usługi</a></li>
+    <li><a href="#zespol">Zespół</a></li>
+    <li><a href="#laboratoria">Laboratoria</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="tel:552368660" class="nav-cta">
+    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    (55) 236 86 60
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-overlay"></div>
+  <div class="hero-ring">
+    <span class="hero-ring-top">Czynne</span>
+    <span class="hero-ring-main">365 dni<br>w roku</span>
+    <span class="hero-ring-sub">również święta</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-pill">
+      <span class="hero-pill-dot"></span>
+      <span>Elbląg · ul. Grunwaldzka 108</span>
+    </div>
+    <h1>Opieka bez<br><em>wyjątków —</em><br>każdego dnia</h1>
+    <p class="hero-sub">Przychodnia Weterynaryjna „Grunwaldzka"</p>
+    <div class="hero-open">
+      <span class="hero-open-badge">● Otwarte</span>
+      <p>Czynne <strong>we wszystkie dni w roku</strong>, również w święta.<br>Pon–Pt: 8–20 · Sob–Nd: 8–14</p>
+    </div>
+    <div class="hero-btns">
+      <a href="tel:552368660" class="btn-gold">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Zadzwoń teraz
+      </a>
+      <a href="#uslugi" class="btn-ghost">
+        Zakres usług
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-floater">
+    <div class="hero-stat">
+      <div class="hero-stat-n">4</div>
+      <div class="hero-stat-l">Lekarzy</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-n">365</div>
+      <div class="hero-stat-l">Dni w roku</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS BAR -->
+<div class="hours-bar">
+  <div class="hours-item">
+    <span class="hours-item-label">Pon – Pt</span>
+    <span class="hours-item-time">8:00 – 20:00</span>
+    <span class="hours-item-days">pełne godziny</span>
+  </div>
+  <div class="hours-item">
+    <span class="hours-item-label">Sobota – Niedziela</span>
+    <span class="hours-item-time">8:00 – 14:00</span>
+    <span class="hours-item-days">skrócone</span>
+  </div>
+  <div class="hours-item">
+    <span class="hours-item-label">Dni świąteczne</span>
+    <span class="hours-item-time">Otwarte</span>
+    <span class="hours-item-days">przez cały rok</span>
+  </div>
+  <div class="hours-special">
+    <div class="hours-special-dot"></div>
+    <p><strong>Czynni we wszystkie dni w roku.</strong><br>Twój pupil nigdy nie zostanie bez pomocy.</p>
+  </div>
+</div>
+
+<!-- PROGESTERONE BANNER -->
+<div class="prog-banner">
+  <div class="prog-icon">
+    <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+  </div>
+  <div class="prog-text">
+    <h3>Badamy poziom progesteronu u psów i kotów — na miejscu</h3>
+    <p>Szybka diagnostyka hormonalna bezpośrednio w przychodni. Wynik bez odsyłania do zewnętrznego laboratorium — idealnie przy planowaniu rozrodu i monitorowaniu ciąży.</p>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="svc-section" id="uslugi">
+  <div class="svc-header">
+    <div>
+      <div class="eyebrow">Zakres usług</div>
+      <h2 class="stitle">Wszystko czego<br><em>potrzebuje Twój pupil</em></h2>
+    </div>
+    <p class="slead">Diagnostyka, leczenie, chirurgia, profilaktyka — kompleksowa opieka weterynaryjna pod jednym dachem, przez 365 dni w roku.</p>
+  </div>
+  <div class="svc-grid">
+
+    <div class="svc-card">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3>Diagnostyka obrazowa</h3>
+      <ul>
+        <li>RTG cyfrowe</li>
+        <li>USG</li>
+        <li>Echo serca</li>
+        <li>Badania endoskopowe — gastroskopia</li>
+      </ul>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+      <h3>Diagnostyka laboratoryjna</h3>
+      <ul>
+        <li>Badania krwi — morfologia i biochemia</li>
+        <li>Badanie ogólne moczu</li>
+        <li>Badanie poziomu progesteronu na miejscu</li>
+      </ul>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Chirurgia i ortopedia</h3>
+      <ul>
+        <li>Chirurgia miękka</li>
+        <li>Ortopedia</li>
+        <li>Zabiegi w narkozie wziewnej</li>
+        <li>Monitoring śródoperacyjny (kardiomonitor)</li>
+      </ul>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h3>Profilaktyka</h3>
+      <ul>
+        <li>Szczepienia ochronne przeciw chorobom zakaźnym</li>
+        <li>Profilaktyka przeciwpasożytnicza</li>
+        <li>Czipowanie zwierząt</li>
+        <li>Wystawianie paszportów i badanie przed wyjazdem</li>
+      </ul>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+      <h3>Stomatologia</h3>
+      <ul>
+        <li>Usuwanie kamienia nazębnego (ultradźwięki)</li>
+      </ul>
+    </div>
+
+    <div class="svc-card" style="background: rgba(92,26,46,0.04); border-color: rgba(92,26,46,0.2);">
+      <div class="svc-icon" style="background: rgba(92,26,46,0.12);"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+      <h3>Badania TK i MRI</h3>
+      <ul>
+        <li>Tomografia komputerowa (TK)</li>
+        <li>Rezonans magnetyczny (MRI)</li>
+        <li>Realizowane we współpracy z Kliniką Bemowo w Warszawie</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="zespol">
+  <div class="team-layout">
+    <div class="team-intro">
+      <div class="eyebrow">Nasz zespół</div>
+      <h2 class="stitle">Lekarze, którym<br><em>możesz zaufać</em></h2>
+      <p class="slead">Każdy z naszych lekarzy to doświadczony specjalista z indywidualnym podejściem do pacjenta i jego opiekuna.</p>
+      <div class="team-count">
+        <span class="team-count-n">4</span>
+        <span class="team-count-t">lekarzy weterynarii i technik weterynaryjny</span>
+      </div>
+    </div>
+    <div class="team-cards">
+
+      <div class="team-card">
+        <div class="team-avatar">ML</div>
+        <div class="team-card-body">
+          <h4>lek. wet. Magdalena Luks</h4>
+          <div class="role">Właściciel i lekarz prowadzący</div>
+        </div>
+        <a href="tel:601098021" class="team-tel">601 098 021</a>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background:var(--burg-mid);">MB</div>
+        <div class="team-card-body">
+          <h4>lek. wet. Marek Bether</h4>
+          <div class="role">Lekarz weterynarii</div>
+        </div>
+        <a href="tel:603662771" class="team-tel">603 662 771</a>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background:var(--burg-light);">JB</div>
+        <div class="team-card-body">
+          <h4>lek. wet. Joanna Bielska</h4>
+          <div class="role">Lekarz weterynarii</div>
+        </div>
+        <a href="tel:510837377" class="team-tel">510 837 377</a>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background:var(--rose);">MM</div>
+        <div class="team-card-body">
+          <h4>lek. wet. Michał Maciejewski</h4>
+          <div class="role">Lekarz weterynarii</div>
+        </div>
+        <a href="tel:605834304" class="team-tel">605 834 304</a>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar" style="background:var(--text-muted);">BS</div>
+        <div class="team-card-body">
+          <h4>tech. wet. Bogdan Stryjewski</h4>
+          <div class="role">Technik weterynaryjny</div>
+        </div>
+        <a href="tel:603431434" class="team-tel">603 431 434</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LABS -->
+<section class="labs-section" id="laboratoria">
+  <div class="eyebrow">Współpraca laboratoryjna</div>
+  <h2 class="stitle" style="color:#fff; max-width:500px;">Diagnostyka na<br><em>najwyższym poziomie</em></h2>
+  <p class="slead">Współpracujemy z wiodącymi laboratoriami weterynaryjnymi w Polsce — dla badań, których nie wykonamy na miejscu.</p>
+  <div class="labs-grid">
+
+    <div class="lab-card">
+      <div class="lab-num">01</div>
+      <h4>Laboklin Polska</h4>
+      <p>Diagnostyka niewydolności narządów, alergologia, choroby zakaźne (PCR), choroby dziedziczne i analiza DNA.</p>
+      <a href="https://pl.laboklin.info" target="_blank">pl.laboklin.info →</a>
+    </div>
+
+    <div class="lab-card">
+      <div class="lab-num">02</div>
+      <h4>WLD Gietrzwałd</h4>
+      <p>Weterynaryjne Laboratorium Diagnostyczne — bakteriologia, mykologia i parazytologia.</p>
+    </div>
+
+    <div class="lab-card">
+      <div class="lab-num">03</div>
+      <h4>UWM Olsztyn</h4>
+      <p>Wydział Medycyny Weterynaryjnej — badania cytologiczne i histopatologiczne.</p>
+    </div>
+
+    <div class="lab-card">
+      <div class="lab-num">04</div>
+      <h4>Klinika Bemowo Warszawa</h4>
+      <p>Tomografia komputerowa (TK) i rezonans magnetyczny (MRI) — zaawansowana diagnostyka obrazowa.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="kontakt">
+  <div class="contact-layout">
+    <div>
+      <div class="eyebrow">Kontakt</div>
+      <h2 class="stitle">Znajdź nas<br><em>w Elblągu</em></h2>
+      <div class="contact-items">
+        <div class="contact-row">
+          <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <h4>Adres</h4>
+            <p>ul. Grunwaldzka 108<br>82-300 Elbląg</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div>
+            <h4>Telefon</h4>
+            <p><a href="tel:552368660">(55) 236 86 60</a> · <a href="tel:601098021">601 098 021</a></p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <h4>E-mail</h4>
+            <p><a href="mailto:lecznica.wet@op.pl">lecznica.wet@op.pl</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="hours-box">
+        <h4>Godziny otwarcia</h4>
+        <div class="hours-row-item">
+          <span class="day">Poniedziałek – Piątek</span>
+          <span class="time">8:00 – 20:00</span>
+        </div>
+        <div class="hours-row-item">
+          <span class="day">Sobota – Niedziela</span>
+          <span class="time">8:00 – 14:00</span>
+        </div>
+        <div class="hours-row-item">
+          <span class="day">Dni świąteczne</span>
+          <span class="open-badge">● Otwarte</span>
+        </div>
+      </div>
+    </div>
+    <div class="map-box">
+      <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <p>ul. Grunwaldzka 108, Elbląg</p>
+      <span>Przychodnia Weterynaryjna „Grunwaldzka"</span>
+      <a href="https://maps.google.com/?q=Przychodnia+Weterynaryjna+Grunwaldzka+108+Elblag" target="_blank">Otwórz w Mapach Google →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#top" class="nav-logo" style="text-decoration:none;">
+        <div class="nav-mark"><svg viewBox="0 0 24 24" style="stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div class="nav-text">
+          <span class="nav-name" style="color:#fff;">Grunwaldzka</span>
+          <span class="nav-sub" style="color:rgba(255,255,255,0.3);">Przychodnia Weterynaryjna</span>
+        </div>
+      </a>
+      <p>ul. Grunwaldzka 108, 82-300 Elbląg<br>lek. wet. Magdalena Luks &amp; Partnerzy</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Nawigacja</h5>
+        <a href="#uslugi">Usługi</a>
+        <a href="#zespol">Zespół</a>
+        <a href="#laboratoria">Laboratoria</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+      <div class="footer-col">
+        <h5>Kontakt</h5>
+        <a href="tel:552368660">(55) 236 86 60</a>
+        <a href="tel:601098021">601 098 021</a>
+        <a href="mailto:lecznica.wet@op.pl">lecznica.wet@op.pl</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© Przychodnia Weterynaryjna „Grunwaldzka" · lek. wet. Magdalena Luks &amp; Partnerzy · Elbląg</p>
+    <p>Projekt strony: propozycja modernizacji</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+</script>
+</body>
+</html>
